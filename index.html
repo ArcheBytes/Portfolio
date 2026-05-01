@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sergio Perera Márquez</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg: #f7f6f3;
+  --surface: #ffffff;
+  --text: #111111;
+  --muted: #666666;
+  --light: #e8e6e1;
+  --red: #c0392b;
+  --red-light: #fdf2f1;
+  --red-mid: #f5ccc9;
+  --red-border: #e8a39e;
+  --blue: #1a4fa8;
+  --blue-light: #f0f4fc;
+  --blue-mid: #bdd0f0;
+  --blue-border: #8aaee8;
+  --radius: 6px;
+}
+
+html { scroll-behavior: smooth; }
+body { background: var(--bg); color: var(--text); font-family: 'Epilogue', sans-serif; font-size: 16px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+a { text-decoration: none; color: inherit; }
+
+nav {
+  position: sticky; top: 0; z-index: 99;
+  background: var(--surface); border-bottom: 1px solid var(--light);
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 0 3rem; height: 60px;
+}
+.nav-logo { font-weight: 700; font-size: 15px; letter-spacing: -0.01em; }
+.nav-logo span { color: var(--muted); font-weight: 400; }
+.nav-center { display: flex; gap: 2rem; }
+.nav-center a { font-size: 13px; color: var(--muted); font-weight: 500; transition: color 0.15s; }
+.nav-center a:hover { color: var(--text); }
+.lang-btn {
+  font-family: 'JetBrains Mono', monospace; font-size: 11px;
+  background: none; border: 1px solid var(--light); color: var(--muted);
+  cursor: pointer; padding: 5px 12px; border-radius: var(--radius);
+  font-weight: 500; letter-spacing: 0.05em; transition: all 0.15s;
+}
+.lang-btn:hover { border-color: var(--text); color: var(--text); }
+
+.hero {
+  background: var(--surface); padding: 5rem 3rem 4rem;
+  border-bottom: 1px solid var(--light);
+  display: grid; grid-template-columns: 1fr auto; gap: 4rem; align-items: end;
+}
+.hero-eyebrow {
+  font-family: 'JetBrains Mono', monospace; font-size: 11px;
+  color: var(--muted); letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 1.2rem;
+}
+.hero-name {
+  font-size: clamp(3rem, 6vw, 5.5rem); font-weight: 800;
+  line-height: 1; letter-spacing: -0.04em; margin-bottom: 1.5rem;
+}
+.hero-desc { font-size: 1.05rem; color: var(--muted); max-width: 520px; line-height: 1.75; margin-bottom: 2rem; }
+.hero-badges { display: flex; gap: 10px; flex-wrap: wrap; }
+.badge {
+  display: inline-flex; align-items: center; gap: 7px;
+  font-size: 12px; font-weight: 600; padding: 7px 14px;
+  border-radius: 100px; letter-spacing: 0.02em;
+}
+.badge-red { background: var(--red-light); color: var(--red); border: 1px solid var(--red-mid); }
+.badge-blue { background: var(--blue-light); color: var(--blue); border: 1px solid var(--blue-mid); }
+.badge-dot { width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; }
+.badge-red .badge-dot { background: var(--red); }
+.badge-blue .badge-dot { background: var(--blue); }
+.hero-right { display: flex; flex-direction: column; gap: 10px; align-items: flex-end; padding-bottom: 4px; }
+.hero-contact-item {
+  font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--muted);
+  letter-spacing: 0.04em; display: flex; align-items: center; gap: 8px; transition: color 0.15s;
+}
+.icon-box {
+  width: 28px;
+  height: 28px;
+  flex: 0 0 28px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.icon-box img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: contain;
+}
+.hero-contact-item:hover { color: var(--text); }
+
+.section-wrap { padding: 4rem 3rem; border-bottom: 1px solid var(--light); }
+.section-label {
+  font-family: 'JetBrains Mono', monospace; font-size: 10px;
+  letter-spacing: 0.15em; text-transform: uppercase; font-weight: 500; margin-bottom: 0.5rem; color: var(--muted);
+}
+.section-title { font-size: 1.9rem; font-weight: 700; letter-spacing: -0.025em; margin-bottom: 2.5rem; }
+
+.skills-split {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 2px; background: var(--light);
+  border: 1px solid var(--light); border-radius: var(--radius); overflow: hidden;
+}
+.skills-col { padding: 2.5rem; }
+.skills-col.red-col { background: var(--red-light); }
+.skills-col.blue-col { background: var(--blue-light); }
+.skills-col-header {
+  display: flex; align-items: center; gap: 10px;
+  margin-bottom: 1.8rem; padding-bottom: 1rem;
+}
+.red-col .skills-col-header { border-bottom: 2px solid var(--red-border); }
+.blue-col .skills-col-header { border-bottom: 2px solid var(--blue-border); }
+.skills-col-icon {
+  width: 32px; height: 32px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+}
+.red-col .skills-col-icon { background: var(--red); }
+.blue-col .skills-col-icon { background: var(--blue); }
+.skills-col-title { font-size: 1rem; font-weight: 700; letter-spacing: -0.01em; }
+.red-col .skills-col-title { color: var(--red); }
+.blue-col .skills-col-title { color: var(--blue); }
+.skills-col-sub { font-size: 11px; color: var(--muted); font-family: 'JetBrains Mono', monospace; }
+.skill-row {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 9px 0; border-bottom: 1px solid; font-size: 14px; font-weight: 500;
+}
+.red-col .skill-row { border-color: var(--red-mid); }
+.blue-col .skill-row { border-color: var(--blue-mid); }
+.skill-row:last-of-type { border-bottom: none; }
+.dots { display: flex; gap: 4px; }
+.d { width: 7px; height: 7px; border-radius: 50%; }
+.red-col .d { background: var(--red-mid); }
+.red-col .d.on { background: var(--red); }
+.blue-col .d { background: var(--blue-mid); }
+.blue-col .d.on { background: var(--blue); }
+.tools-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 1rem; }
+.chip {
+  font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 500;
+  padding: 4px 10px; border-radius: 100px; border: 1px solid;
+}
+.chip.red { background: var(--red-light); color: var(--red); border-color: var(--red-border); }
+.chip.blue { background: var(--blue-light); color: var(--blue); border-color: var(--blue-border); }
+.chip.gray { background: var(--bg); color: var(--muted); border-color: var(--light); }
+
+.exp-list { display: flex; flex-direction: column; gap: 1.5rem; }
+.exp-card {
+  background: var(--surface); border: 1px solid var(--light);
+  border-radius: var(--radius); overflow: hidden;
+  display: grid; grid-template-columns: 4px 1fr;
+}
+.exp-card-bar.red { background: var(--red); }
+.exp-card-bar.blue { background: var(--blue); }
+.exp-card-body {
+  padding: 1.8rem 2rem;
+  display: grid; grid-template-columns: 180px 1fr; gap: 2rem;
+}
+.exp-date { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--muted); letter-spacing: 0.04em; line-height: 1.5; }
+.exp-company { font-size: 12px; font-weight: 600; margin-top: 6px; }
+.exp-company.red { color: var(--red); }
+.exp-company.blue { color: var(--blue); }
+.exp-role { font-size: 1.05rem; font-weight: 700; margin-bottom: 0.6rem; letter-spacing: -0.01em; }
+.exp-desc { font-size: 14px; color: var(--muted); line-height: 1.7; margin-bottom: 1rem; }
+.exp-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+
+.edu-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1px; background: var(--light);
+  border: 1px solid var(--light); border-radius: var(--radius); overflow: hidden;
+}
+.edu-card { background: var(--surface); padding: 1.8rem; }
+.edu-icon {
+  width: 36px; height: 36px; border-radius: 8px;
+  display: flex; align-items: center; justify-content: center; margin-bottom: 1rem;
+}
+.edu-icon.red { background: var(--red-light); }
+.edu-icon.blue { background: var(--blue-light); }
+.edu-icon.neutral { background: var(--bg); }
+.edu-name { font-size: 14px; font-weight: 700; margin-bottom: 4px; }
+.edu-detail { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--muted); line-height: 1.6; }
+.edu-status {
+  display: inline-block; margin-top: 8px; font-size: 11px; font-weight: 600;
+  padding: 3px 8px; border-radius: 100px;
+  background: #fff8e1; color: #9a7000; border: 1px solid #f0d060;
+}
+
+.contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; }
+.contact-headline { font-size: 2.2rem; font-weight: 800; letter-spacing: -0.03em; line-height: 1.1; margin-bottom: 1rem; }
+.contact-sub { font-size: 14px; color: var(--muted); line-height: 1.7; }
+.contact-links { display: flex; flex-direction: column; gap: 8px; }
+.contact-row {
+  background: var(--surface); border: 1px solid var(--light);
+  border-radius: var(--radius); padding: 1rem 1.25rem;
+  display: flex; justify-content: space-between; align-items: center;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+.contact-row:hover { border-color: #bbb; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+.contact-row-left { display: flex; flex-direction: column; gap: 2px; }
+.contact-row-type { font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--muted); letter-spacing: 0.1em; text-transform: uppercase; }
+.contact-row-value { font-size: 14px; font-weight: 600; }
+.contact-row-icon {
+  color: var(--muted);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  flex: 0 0 28px;
+}
+.contact-row-icon img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: contain;
+}
+.contact-row:hover .contact-row-icon { transform: translate(2px, -2px); }
+
+footer {
+  padding: 1.5rem 3rem; display: flex; justify-content: space-between; align-items: center;
+  background: var(--surface); border-top: 1px solid var(--light);
+}
+.footer-text { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--muted); letter-spacing: 0.04em; }
+
+.reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.55s ease, transform 0.55s ease; }
+.reveal.visible { opacity: 1; transform: none; }
+.d1 { transition-delay: 0.08s; }
+.d2 { transition-delay: 0.16s; }
+.d3 { transition-delay: 0.24s; }
+
+@media (max-width: 780px) {
+  nav { padding: 0 1.5rem; }
+  .nav-center { display: none; }
+  .hero { grid-template-columns: 1fr; padding: 3rem 1.5rem 2.5rem; }
+  .hero-right { align-items: flex-start; }
+  .skills-split { grid-template-columns: 1fr; }
+  .section-wrap { padding: 3rem 1.5rem; }
+  .exp-card-body { grid-template-columns: 1fr; gap: 0.5rem; }
+  .contact-grid { grid-template-columns: 1fr; gap: 2rem; }
+  footer { padding: 1.2rem 1.5rem; flex-direction: column; gap: 4px; text-align: center; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">Sergio Perera Márquez <span>/ Portfolio</span></div>
+  <div class="nav-center">
+    <a href="#skills" data-es="Habilidades" data-en="Skills">Habilidades</a>
+    <a href="#experience" data-es="Experiencia" data-en="Experience">Experiencia</a>
+    <a href="#education" data-es="Formación" data-en="Education">Formación</a>
+    <a href="#contact" data-es="Contacto" data-en="Contact">Contacto</a>
+  </div>
+  <button class="lang-btn" id="langBtn">EN</button>
+</nav>
+
+<div class="hero">
+  <div class="hero-left">
+    <p class="hero-eyebrow" data-es="Ingeniería Informática · España" data-en="Computer Engineering · Spain">Ingeniería Informática · España</p>
+    <h1 class="hero-name">Sergio<br>Perera<br>Márquez</h1>
+    <p class="hero-desc" data-es="Ingeniero especializado en automatización de infraestructura cloud y análisis de ciberseguridad. Diseño sistemas escalables en Azure y detecto vulnerabilidades antes de que lo hagan otros." data-en="Engineer specializing in cloud infrastructure automation and cybersecurity analysis. I design scalable systems in Azure and detect vulnerabilities before others do.">
+      Ingeniero especializado en automatización de infraestructura cloud y análisis de ciberseguridad. Diseño sistemas escalables en Azure y detecto vulnerabilidades antes de que lo hagan otros.
+    </p>
+    <div class="hero-badges">
+      <span class="badge badge-red">
+        <span class="badge-dot"></span>
+        <span data-es="Ciberseguridad & Pentesting" data-en="Cybersecurity & Pentesting">Ciberseguridad & Pentesting</span>
+      </span>
+      <span class="badge badge-blue">
+        <span class="badge-dot"></span>
+        <span data-es="Cloud & Automatización" data-en="Cloud & Automation">Cloud & Automatización</span>
+      </span>
+    </div>
+  </div>
+  <div class="hero-right">
+    <a class="hero-contact-item" href="mailto:sergio.pereram.dev@gmail.com">
+      <span class="icon-box" aria-hidden="true"><img src="Icons/gmail.png" alt=""></span>
+      sergio.pereram.dev@gmail.com
+    </a>
+    <a class="hero-contact-item" href="https://github.com/ArcheBytes" target="_blank">
+      <span class="icon-box" aria-hidden="true"><img src="Icons/GitHub_Invertocat_Black.png" alt=""></span>
+      github.com/ArcheBytes
+    </a>
+    <a class="hero-contact-item" href="https://www.linkedin.com/in/sergiopereram" target="_blank">
+      <span class="icon-box" aria-hidden="true"><img src="Icons/linkedin.png" alt=""></span>
+      www.linkedin.com/in/sergiopereram
+    </a>
+  </div>
+</div>
+
+<!-- SKILLS -->
+<div class="section-wrap" id="skills">
+  <p class="section-label reveal" data-es="02 — Habilidades" data-en="02 — Skills">02 — Habilidades</p>
+  <h2 class="section-title reveal" data-es="Dos áreas, una visión" data-en="Two areas, one vision">Dos áreas, una visión</h2>
+  <div class="skills-split reveal d1">
+    <div class="skills-col red-col">
+      <div class="skills-col-header">
+        <div class="skills-col-icon">
+          <svg width="16" height="16" fill="none" stroke="white" stroke-width="2" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+        <div>
+          <div class="skills-col-title" data-es="Ciberseguridad" data-en="Cybersecurity">Ciberseguridad</div>
+          <div class="skills-col-sub" data-es="Ofensiva · Análisis · OWASP" data-en="Offensive · Analysis · OWASP">Ofensiva · Análisis · OWASP</div>
+        </div>
+      </div>
+      <div class="skill-row"><span>Pentesting</span><div class="dots"><div class="d on"></div><div class="d on"></div><div class="d on"></div><div class="d on"></div><div class="d"></div></div></div>
+      <div class="skill-row"><span>Seguridad Web</span><div class="dots"><div class="d on"></div><div class="d on"></div><div class="d on"></div><div class="d on"></div><div class="d"></div></div></div>
+      <div class="skill-row"><span>Redes</span><div class="dots"><div class="d on"></div><div class="d on"></div><div class="d on"></div><div class="d"></div><div class="d"></div></div></div>
+      <div class="skill-row"><span>Linux</span><div class="dots"><div class="d on"></div><div class="d on"></div><div class="d on"></div><div class="d on"></div><div class="d on"></div></div></div>
+      <div class="skill-row"><span>Bash</span><div class="dots"><div class="d on"></div><div class="d on"></div><div class="d on"></div><div class="d on"></div><div class="d on"></div></div></div>
+      <div class="tools-chips">
+        <span class="chip red">Burp Suite</span>
+        <span class="chip red">Nmap</span>
+        <span class="chip red">Wireshark</span>
+        <span class="chip red">SQLMap</span>
+        <span class="chip red">Wfuzz</span>
+      </div>
+    </div>
+    <div class="skills-col blue-col">
+      <div class="skills-col-header">
+        <div class="skills-col-icon">
+          <svg width="16" height="16" fill="none" stroke="white" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+        </div>
+        <div>
+          <div class="skills-col-title" data-es="Cloud & Automatización" data-en="Cloud & Automation">Cloud & Automatización</div>
+          <div class="skills-col-sub">Azure · CI/CD · DevOps</div>
+        </div>
+      </div>
+      <div class="skill-row"><span>Azure</span><div class="dots"><div class="d on"></div><div class="d on"></div><div class="d on"></div><div class="d on"></div><div class="d on"></div></div></div>
+      <div class="skill-row"><span>Python</span><div class="dots"><div class="d on"></div><div class="d on"></div><div class="d on"></div><div class="d on"></div><div class="d on"></div></div></div>
+      <div class="skill-row"><span>Docker</span><div class="dots"><div class="d on"></div><div class="d on"></div><div class="d on"></div><div class="d on"></div><div class="d"></div></div></div>
+      <div class="skill-row"><span>CI/CD (GitHub)</span><div class="dots"><div class="d on"></div><div class="d on"></div><div class="d on"></div><div class="d on"></div><div class="d"></div></div></div>
+      <div class="skill-row"><span>PowerShell</span><div class="dots"><div class="d on"></div><div class="d on"></div><div class="d on"></div><div class="d on"></div><div class="d"></div></div></div>
+      <div class="tools-chips">
+        <span class="chip blue">Azure CLI</span>
+        <span class="chip blue">ARM Templates</span>
+        <span class="chip blue">GitHub Actions</span>
+        <span class="chip blue">IaC</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- EXPERIENCE -->
+<div class="section-wrap" id="experience">
+  <p class="section-label reveal" data-es="03 — Experiencia" data-en="03 — Experience">03 — Experiencia</p>
+  <h2 class="section-title reveal" data-es="Proyectos y trabajos" data-en="Projects & work">Proyectos y trabajos</h2>
+  <div class="exp-list">
+
+    <div class="exp-card reveal">
+      <div class="exp-card-bar blue"></div>
+      <div class="exp-card-body">
+        <div>
+          <div class="exp-date">Oct 2025 — Dic 2025</div>
+          <div class="exp-company blue">Velorcios SL</div>
+        </div>
+        <div>
+          <p class="exp-role" data-es="Automatización Cloud & Seguridad" data-en="Cloud Automation & Security">Automatización Cloud & Seguridad</p>
+          <p class="exp-desc" data-es="Desarrollo e implementación de plantillas ARM en Azure para despliegue automatizado de playbooks de seguridad. Diseño de infraestructuras modulares con CI/CD en GitHub que eliminaron trabajo manual en más de 30 despliegues." data-en="Development and implementation of ARM templates in Azure for automated security playbook deployment. Modular infrastructure design with CI/CD on GitHub, eliminating manual work across 30+ deployments.">
+            Desarrollo e implementación de plantillas ARM en Azure para despliegue automatizado de playbooks de seguridad. Diseño de infraestructuras modulares con CI/CD en GitHub que eliminaron trabajo manual en más de 30 despliegues.
+          </p>
+          <div class="exp-tags">
+            <span class="chip blue">Azure</span><span class="chip blue">ARM Templates</span><span class="chip blue">GitHub Actions</span><span class="chip blue">CI/CD</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="exp-card reveal d1">
+      <div class="exp-card-bar blue"></div>
+      <div class="exp-card-body">
+        <div>
+          <div class="exp-date" data-es="Proyecto personal" data-en="Personal project">Proyecto personal</div>
+          <div class="exp-company blue">github.com/ArcheBytes</div>
+        </div>
+        <div>
+          <p class="exp-role" data-es="Framework de Automatización en Azure" data-en="Azure Automation Framework">Framework de Automatización en Azure</p>
+          <p class="exp-desc" data-es="Herramienta en Python para automatizar la parametrización y despliegue de plantillas ARM. Configuraciones reutilizables que reducen los tiempos de despliegue y mejoran la escalabilidad del sistema." data-en="Python tool to automate ARM template parameterization and deployment. Reusable configurations that reduce deployment times and improve system scalability.">
+            Herramienta en Python para automatizar la parametrización y despliegue de plantillas ARM. Configuraciones reutilizables que reducen los tiempos de despliegue y mejoran la escalabilidad del sistema.
+          </p>
+          <div class="exp-tags">
+            <span class="chip blue">Python</span><span class="chip blue">Azure</span><span class="chip blue">IaC</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="exp-card reveal d2">
+      <div class="exp-card-bar red"></div>
+      <div class="exp-card-body">
+        <div>
+          <div class="exp-date" data-es="Práctica técnica" data-en="Technical practice">Práctica técnica</div>
+          <div class="exp-company red">Hack4u / TryHackMe</div>
+        </div>
+        <div>
+          <p class="exp-role" data-es="Pentesting & Seguridad Ofensiva" data-en="Pentesting & Offensive Security">Pentesting & Seguridad Ofensiva</p>
+          <p class="exp-desc" data-es="Explotación de máquinas vulnerables y análisis de seguridad en entornos controlados. Dominio del OWASP Top 10 con herramientas como Burp Suite, Nmap, SQLMap y Wireshark. Preparando certificación eJPTv2." data-en="Exploitation of vulnerable machines and security analysis in controlled environments. OWASP Top 10 mastery using Burp Suite, Nmap, SQLMap and Wireshark. Preparing for eJPTv2 certification.">
+            Explotación de máquinas vulnerables y análisis de seguridad en entornos controlados. Dominio del OWASP Top 10 con herramientas como Burp Suite, Nmap, SQLMap y Wireshark. Preparando certificación eJPTv2.
+          </p>
+          <div class="exp-tags">
+            <span class="chip red">Burp Suite</span><span class="chip red">Nmap</span><span class="chip red">OWASP Top 10</span><span class="chip red">SQLMap</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- EDUCATION -->
+<div class="section-wrap" id="education">
+  <p class="section-label reveal" data-es="04 — Formación" data-en="04 — Education">04 — Formación</p>
+  <h2 class="section-title reveal" data-es="Estudios & certificaciones" data-en="Education & certifications">Estudios & certificaciones</h2>
+  <div class="edu-grid reveal d1">
+    <div class="edu-card">
+      <div class="edu-icon neutral">
+        <svg width="18" height="18" fill="none" stroke="#666" stroke-width="1.8" viewBox="0 0 24 24"><path d="M22 10v6M2 10l10-5 10 5-10 5-10-5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+      </div>
+      <div class="edu-name" data-es="Ingeniería Informática" data-en="Computer Engineering">Ingeniería Informática</div>
+      <div class="edu-detail">Universidad de La Laguna · 2020–2026</div>
+      <div class="edu-detail" style="margin-top:5px;" data-es="TFG en ciberseguridad" data-en="Thesis focused on cybersecurity">TFG en ciberseguridad</div>
+    </div>
+    <div class="edu-card">
+      <div class="edu-icon red">
+        <svg width="18" height="18" fill="none" stroke="#c0392b" stroke-width="1.8" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      </div>
+      <div class="edu-name">Hack4u Certifications</div>
+      <div class="edu-detail" data-es="3 certificaciones completadas" data-en="3 certifications completed">3 certificaciones completadas</div>
+    </div>
+    <div class="edu-card">
+      <div class="edu-icon neutral">
+        <svg width="18" height="18" fill="none" stroke="#666" stroke-width="1.8" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
+      </div>
+      <div class="edu-name">Linux Certifications</div>
+      <div class="edu-detail" data-es="2 certificaciones completadas" data-en="2 certifications completed">2 certificaciones completadas</div>
+    </div>
+    <div class="edu-card">
+      <div class="edu-icon red">
+        <svg width="18" height="18" fill="none" stroke="#c0392b" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+      </div>
+      <div class="edu-name">eJPTv2</div>
+      <div class="edu-detail">eLearnSecurity</div>
+      <div class="edu-status" data-es="En preparación" data-en="In progress">En preparación</div>
+    </div>
+  </div>
+</div>
+
+<!-- CONTACT -->
+<div class="section-wrap" id="contact">
+  <p class="section-label reveal" data-es="05 — Contacto" data-en="05 — Contact">05 — Contacto</p>
+  <div class="contact-grid">
+    <div class="reveal">
+      <h2 class="contact-headline" data-es="¿Hablamos?" data-en="Let's talk?">¿Hablamos?</h2>
+      <p class="contact-sub" style="margin-top:1rem;" data-es="Disponible para proyectos de automatización cloud, análisis de seguridad y colaboraciones en ciberseguridad." data-en="Available for cloud automation projects, security analysis and cybersecurity collaborations.">
+        Disponible para proyectos de automatización cloud, análisis de seguridad y colaboraciones en ciberseguridad.
+      </p>
+    </div>
+    <div class="contact-links reveal d1">
+      <a class="contact-row" href="mailto:sergio.pereram.dev@gmail.com">
+        <div class="contact-row-left">
+          <span class="contact-row-type">Gmail</span>
+          <span class="contact-row-value">sergio.pereram.dev@gmail.com</span>
+        </div>
+        <span class="contact-row-icon" aria-hidden="true">
+          <img src="Icons/gmail.png" alt="">
+        </span>
+      </a>
+      <a class="contact-row" href="https://www.linkedin.com/in/sergiopereram" target="_blank">
+        <div class="contact-row-left">
+          <span class="contact-row-type">LinkedIn</span>
+          <span class="contact-row-value">www.linkedin.com/in/sergiopereram</span>
+        </div>
+        <span class="contact-row-icon" aria-hidden="true">
+          <img src="Icons/linkedin.png" alt="">
+        </span>
+      </a>
+      <a class="contact-row" href="https://github.com/ArcheBytes" target="_blank">
+        <div class="contact-row-left">
+          <span class="contact-row-type">GitHub</span>
+          <span class="contact-row-value">github.com/ArcheBytes</span>
+        </div>
+        <span class="contact-row-icon" aria-hidden="true">
+          <img src="Icons/GitHub_Invertocat_Black.png" alt="">
+        </span>
+      </a>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <span class="footer-text">© 2025 Sergio Perera Márquez</span>
+  <span class="footer-text" data-es="España · Abierto a oportunidades" data-en="Spain · Open to opportunities">España · Abierto a oportunidades</span>
+</footer>
+
+<script>
+  const langBtn = document.getElementById('langBtn');
+  let lang = 'es';
+  function applyLang(l) {
+    document.querySelectorAll('[data-es]').forEach(el => {
+      el.innerHTML = l === 'en' ? (el.getAttribute('data-en') || el.innerHTML) : (el.getAttribute('data-es') || el.innerHTML);
+    });
+    document.documentElement.lang = l;
+    langBtn.textContent = l === 'es' ? 'EN' : 'ES';
+  }
+  langBtn.addEventListener('click', () => { lang = lang === 'es' ? 'en' : 'es'; applyLang(lang); });
+
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } });
+  }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+  document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+</script>
+</body>
+</html>
