@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -255,7 +255,7 @@ footer {
     <a href="#education" data-es="Formación" data-en="Education">Formación</a>
     <a href="#contact" data-es="Contacto" data-en="Contact">Contacto</a>
   </div>
-  <button class="lang-btn" id="langBtn">EN</button>
+  <button class="lang-btn" id="langBtn">🇺🇸</button>
 </nav>
 
 <div class="hero">
@@ -498,15 +498,16 @@ footer {
 
 <script>
   const langBtn = document.getElementById('langBtn');
-  let lang = 'es';
+  let lang = 'en';
   function applyLang(l) {
     document.querySelectorAll('[data-es]').forEach(el => {
       el.innerHTML = l === 'en' ? (el.getAttribute('data-en') || el.innerHTML) : (el.getAttribute('data-es') || el.innerHTML);
     });
     document.documentElement.lang = l;
-    langBtn.textContent = l === 'es' ? 'EN' : 'ES';
+    langBtn.textContent = l === 'en' ? '🇺🇸' : '🇪🇸';
   }
   langBtn.addEventListener('click', () => { lang = lang === 'es' ? 'en' : 'es'; applyLang(lang); });
+  applyLang(lang);
 
   const obs = new IntersectionObserver(entries => {
     entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } });
