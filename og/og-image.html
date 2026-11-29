@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<!--
+  Source for og-image.png (1200x630), the preview image shown when the site is shared.
+  Regenerate from the repo root with:
+    firefox --headless --window-size=1200,630 --screenshot og-image.png "file://$PWD/og/og-image.html"
+-->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>OG image</title>
+<style>
+@font-face { font-family: 'Epilogue'; font-weight: 400 800; src: url(../fonts/epilogue-latin.woff2) format('woff2'); }
+@font-face { font-family: 'JetBrains Mono'; font-weight: 400 500; src: url(../fonts/jetbrains-mono-latin.woff2) format('woff2'); }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1200px; height: 630px; overflow: hidden; }
+body {
+  background: #ffffff; color: #111; font-family: 'Epilogue', sans-serif;
+  display: grid; grid-template-columns: 1fr 14px;
+}
+.main { padding: 64px 80px 52px; display: flex; flex-direction: column; }
+.eyebrow {
+  font-family: 'JetBrains Mono', monospace; font-size: 18px; color: #666;
+  letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 22px;
+}
+.name { font-size: 96px; font-weight: 800; line-height: 0.95; letter-spacing: -0.045em; margin-bottom: 26px; }
+.desc { font-size: 27px; color: #555; line-height: 1.4; max-width: 900px; }
+.badges { display: flex; gap: 12px; flex-wrap: nowrap; margin-top: auto; }
+.badge {
+  display: inline-flex; align-items: center; gap: 10px;
+  font-size: 18px; font-weight: 600; padding: 9px 18px; border-radius: 100px; border: 1.5px solid;
+}
+.badge::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: currentColor; }
+.green  { color: #1e7a46; background: #eff8f2; border-color: #c4e6d0; }
+.red    { color: #c0392b; background: #fdf2f1; border-color: #f5ccc9; }
+.purple { color: #6b3fa0; background: #f6f1fc; border-color: #dccdf0; }
+.blue   { color: #1a4fa8; background: #f0f4fc; border-color: #bdd0f0; }
+.footer {
+  display: flex; justify-content: space-between; align-items: center;
+  margin-top: 30px; padding-top: 22px; border-top: 1.5px solid #e8e6e1;
+  font-family: 'JetBrains Mono', monospace; font-size: 19px; color: #666;
+}
+.footer strong { color: #111; font-weight: 500; }
+.stripe { display: grid; grid-template-rows: repeat(4, 1fr); }
+.stripe div:nth-child(1) { background: #1e7a46; }
+.stripe div:nth-child(2) { background: #c0392b; }
+.stripe div:nth-child(3) { background: #6b3fa0; }
+.stripe div:nth-child(4) { background: #1a4fa8; }
+</style>
+</head>
+<body>
+  <div class="main">
+    <p class="eyebrow">Computer Engineering graduate · Tenerife, Spain</p>
+    <h1 class="name">Sergio Perera Márquez</h1>
+    <p class="desc">Computer engineer with hands-on SOC and Azure automation experience.</p>
+    <div class="badges">
+      <span class="badge green">Systems administration</span>
+      <span class="badge red">Cybersecurity</span>
+      <span class="badge purple">Networking</span>
+      <span class="badge blue">Cloud & Automation</span>
+    </div>
+    <div class="footer">
+      <strong>archebytes.github.io/Portfolio</strong>
+      <span>github.com/ArcheBytes</span>
+    </div>
+  </div>
+  <div class="stripe"><div></div><div></div><div></div><div></div></div>
+</body>
+</html>
